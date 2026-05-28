@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+    open-pull-requests-limit: 5
+    groups:
+      react-native:
+        patterns:
+          - "react-native*"
+          - "@react-native*"
+          - "react"
+      navigation:
+        patterns:
+          - "@react-navigation/*"
+      dev-tooling:
+        patterns:
+          - "@babel/*"
+          - "@types/*"
+          - "eslint*"
+          - "jest*"
+          - "typescript"
+          - "prettier"
+          - "husky"
+          - "lint-staged"
+          - "@commitlint/*"
+    ignore:
+      - dependency-name: "react-native"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
